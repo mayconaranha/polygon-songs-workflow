@@ -2,6 +2,10 @@
 
 A Polygon Songs transforma trechos de música em cenas curtas de animação 3D low-poly. Cada plano mostra uma ação que a voz descreve. O vídeo sai em 9:16, com legendas em inglês e sem trilha de áudio. Na publicação, a faixa entra pelo Instagram.
 
+## Exemplo editável
+
+[Reel do Rick Ross](exemplos/rick-ross) com os modelos 3D em Three.js, os 16 planos animados e as instruções para trocar o protagonista e renderizar.
+
 ## Ferramentas e skills
 
 | Ferramenta | Como entra no fluxo |

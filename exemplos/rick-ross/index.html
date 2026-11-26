@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      :root { --destaque: #C29BFF; --noite: #120a26; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--noite); }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Nunito"; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+      #fonte { position: absolute; left: -9999px; top: 0; font-family: "Nunito"; font-weight: 900; opacity: 0; }
+      #warm { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+        background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255, 196, 120, 0) 40%, rgba(120, 52, 20, 0.55) 100%); mix-blend-mode: multiply; }
+      #grao { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: rgba(255, 170, 90, 0.16); mix-blend-mode: screen; }
+      #flash { position: absolute; inset: 0; background: #fff6e8; opacity: 0; pointer-events: none; }
+      #vinheta { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse 85% 70% at 50% 46%, rgba(8, 4, 20, 0) 55%, rgba(8, 4, 20, 0.5) 100%); }
+      /* marca-d'agua: pronta, desligada (como em Roses). Para ligar, troque o texto e display:none por display:block. */
+      #marca { display: none; position: absolute; left: 120px; top: 232px; padding: 6px 16px 7px; border-radius: 999px;
+        background: rgba(10, 6, 24, 0.55); color: rgba(255, 255, 255, 0.92); font-family: "Nunito"; font-size: 26px; font-weight: 800; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.2" data-width="1080" data-height="1920">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+      <div id="vinheta"></div>
+      <div id="warm"></div>
+      <div id="grao"></div>
+      <div id="flash"></div>
+      <div id="fonte">Aa VIP STOP TEMP TAG LAVENDER ACCEPTANCE #@%! HEE-HAW 30 DAYS</div>
+      <div id="marca" class="clip" data-start="0" data-duration="36.2" data-track-index="3" data-track-kind="graphics"
+        data-layout-allow-overlap>@perfil</div>
+    </div>
+    <script src="assets/lib/three.min.js"></script>
+    <script src="assets/tempos.js"></script>
+    <script src="assets/stage.js"></script>
+    <script>
+      (function () {
+        const P = {}; window.TEMPOS.planos.forEach((p) => (P[p.id] = p));
+        const f0 = P.cypher.start, f1 = P.estrada.start;
+        const tl = gsap.timeline({ paused: true });
+        // entrada no passado (cypher e escada): clarao e tom quente com grao
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.9, duration: 0.08, ease: "none" }, f0 - 0.08);
+        tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, f0);
+        tl.set(["#warm", "#grao"], { opacity: 1 }, f0);
+        tl.set(["#warm", "#grao"], { opacity: 0 }, f1);
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.6, duration: 0.06, ease: "none" }, f1 - 0.06);
+        tl.to("#flash", { opacity: 0, duration: 0.25, ease: "power2.out" }, f1);
+        // clarao do relogio
+        const B = window.TEMPOS.batidas;
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.55, duration: 0.05, ease: "none" }, B.turn - 0.05);
+        tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, B.turn);
+        tl.set("#flash", { opacity: 0 }, 36.19);
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
